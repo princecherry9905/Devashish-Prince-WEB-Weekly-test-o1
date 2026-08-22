@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <a href="/add">Add Student</a>
+
+    <br><br>
+
+    <form action="/search" method="GET">
+        <input
+            type="text"
+            name="name"
+            placeholder="Search by name"
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Age</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <% student_d.forEach(student => { %>
+
+                <tr>
+                    <td><%= student.name %></td>
+                    <td><%= student.email %></td>
+                    <td><%= student.course %></td>
+                    <td><%= student.age %></td>
+
+                    <td>
+                        <a href="/edit/<%= student._id %>">
+                            Edit
+                        </a>
+
+                        |
+
+                        <a href="/delete/<%= student._id %>">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+            <% }) %>
+
+        </tbody>
+    </table>
+
+</body>
+</html>
